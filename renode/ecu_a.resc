@@ -1,0 +1,13 @@
+# Renode script: one virtual NUCLEO-H753ZI running ECU A
+using sysbus
+mach create "ecu_a"
+machine LoadPlatformDescription @platforms/boards/nucleo_h753zi.repl
+
+showAnalyzer sysbus.usart3          # opens a window showing UART output
+
+$elf ?= $ORIGIN/../build/ecu_a.elf
+sysbus LoadELF $elf
+cpu VectorTableOffset 0x08000000    # H7 boots from flash bank 1
+
+machine StartGdbServer 3333         # optional: arm-none-eabi-gdb -> target remote :3333
+start
